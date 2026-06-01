@@ -2,28 +2,36 @@
 <html>
 <head>
 <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Tonality Pad</title>
 <style>
 * {
 	font-family: "Lucida Console", Monaco, monospace;
 }
+html {
+  overflow-x: clip;
+}
 #editor {
 	border: 1px solid black;
 	border-radius: 5px;
 	padding: 2px;
-	width: 796px;
+	max-width: calc(100% - 10px);
+	width: 790px;
 	min-height: 298px;
 	height: calc(100vh - 358px);
 }
 #controls {
-	width: 800px;
+	overflow-x: clip;
+	max-width: calc(100% - 8px);
+	width: 792px;
 	height: 32px;
 	font-size: 24px;
-	margin-top: 5px;
 	margin-bottom: 5px;
+	position: relative;
 }
 textarea, #highlights {
-	width: 800px;
+	max-width: calc(100% - 20px);
+	width: 790px;
 	min-height: 296px;
 	height: calc(100vh - 360px);
 	margin: 0;
@@ -43,6 +51,10 @@ textarea, #highlights {
 #highlights {
 	pointer-events: none;
 	color: transparent;
+}
+#gridContainer {
+	width: calc(100% - 7px);
+	overflow-x: scroll;
 }
 #grid {
     width: 793px;
@@ -155,11 +167,16 @@ textarea, #highlights {
 span.narrow {
 	margin: -3px;
 }
+#waveforms {
+	text-align: right;
+  overflow: scroll;
+  text-wrap: nowrap;
+}
 #waveforms span {
 	cursor: pointer;
-	padding: 5px;
+	padding-left: 5px;
+	padding-right: 5px;
 	border-radius: 6px;
-	padding-bottom: 0;
 	font-weight: bold;
 }
 #waveforms span.selected {
@@ -171,6 +188,7 @@ span.narrow {
 
 <body onload="refreshHighlights()">
 
+<div id="gridContainer">
 <div id="grid">
 <div class="row">
 	<div class="cell">G⸗</div>
@@ -250,7 +268,8 @@ span.narrow {
 	<div class="cell">F‡</div>
 	<div class="clear"></div>
 </div>
-</div>
+</div> <!-- grid -->
+</div> <!-- gridContainer -->
 
 <div id="controls">
 	<div style="float:left" id="playControls">
@@ -258,11 +277,11 @@ span.narrow {
 		<span onclick="playSong()" id="playButton">▶️</span>
 		<span class="blockedWhilePlaying" onclick="startRecording()" id="recordButton">⏺</span>
 		<span id="recordIndicator" style="display:none" title="Download audio file once playback stops">•</span>
-		<button style="cursor: pointer; font-size: 14pt" onclick="shareOnGithub()">Post on GitHub</button>
+		<button style="cursor: pointer; font-size: 14pt" onclick="shareOnGithub()">Post on GH</button>
 		<span class="blockedWhilePlaying" onclick="shareLink()" id="shareLinkButton">#️⃣</span>
 		<span id="copiedTooltip">Copied link</span>
 	</div>
-	<div style="float:right; text-align: right" id="waveforms">
+	<div id="waveforms">
 		<span onclick="setWaveform(this)" id="w_sine">◯</span>
 		<span onclick="setWaveform(this)" id="w_triangle">△</span>
 		<span onclick="setWaveform(this)" id="w_square">▢</span>
@@ -272,6 +291,7 @@ span.narrow {
 	</div>
 	<div class="clear"></div>
 </div>
+<div class="clear"></div>
 <div id="editor">
 <div id="highlights"></div>
 <textarea id="song" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="refreshHighlights()" onscroll="scrollEditor(this, event)">This won't work without Javascript!</textarea>
